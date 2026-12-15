@@ -5,7 +5,7 @@
 # (.github/workflows/ci.yml) already runs lint + unit + e2e (Testcontainers) on every push/PR;
 # re-running them (and needing Docker-in-Docker for Testcontainers) inside the image build
 # would be redundant and slow.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /workspace
 
 COPY package.json package-lock.json ./
@@ -16,7 +16,7 @@ COPY src/ src/
 RUN npm run build
 
 # Runtime stage - production deps only, non-root user, no build toolchain in the shipped image.
-FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 RUN apk upgrade --no-cache
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
